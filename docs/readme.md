@@ -34,20 +34,8 @@ The command takes the algorithm and its fields as one argument, as in `jellyfish
 
 ### Requirements
 
-- A Splunk version that ships Python 3.13: Splunk Enterprise 10.6 or later, or Splunk Cloud 10.7 or later. The app declares `python.required = 3.13`. Splunk versions that only have Python 3.9, such as 9.x and 10.0, need the 2.1.x versions of the app.
+- A Splunk version that ships Python 3.13. The app declares `python.required = 3.13`; see [Versions Supported](#versions-supported) to choose the right app version.
 - A platform that has a build of the jellyfish library: Linux x86_64, Windows x86_64, or macOS x86_64.
-
-> [!WARNING]
-> On tested Splunk versions without Python 3.13, 3.x installed and showed as enabled, but the `jellyfisher` command returned no results and no error message. Use 2.1.x on those versions.
-
-### Choosing a version
-
-| Version | jellyfish | Python | Splunk |
-| --- | --- | --- | --- |
-| 3.x | 1.3.0 | 3.13 | Splunk with Python 3.13: Enterprise 10.6 and later, Cloud 10.7 and later |
-| 2.1.x | 1.2.1 | 3.9 and 3.13 | Splunk Enterprise 9.3 or later, or Splunk Cloud, with Python 3.9 or 3.13 |
-
-Both give the same results. 3.x has the latest Splunk SDK and jellyfish, and 2.1.x runs where Splunk has no Python 3.13.
 
 ### Installation
 
@@ -134,17 +122,28 @@ python -m pytest tests
 
 To run one search per algorithm against a Splunk instance with the app installed, run `tests/splunk_smoke.sh`.
 
-The [Tests workflow](../.github/workflows/tests.yml) runs the Python 3.13 unit tests and the Splunk smoke tests on pull requests that change the app package, build configuration, or tests.
+The [Tests workflow](https://github.com/splunk-platform-apps/jellyfisher_app_for_splunk/blob/main/.github/workflows/tests.yml) runs the Python 3.13 unit tests and the Splunk smoke tests on pull requests that change the app package, build configuration, or tests.
+
+## Versions Supported
+
+| Version | jellyfish | Python | Splunk |
+| --- | --- | --- | --- |
+| 3.x | 1.3.0 | 3.13 | Splunk with Python 3.13: Enterprise 10.6 and later, Cloud 10.7 and later |
+| 2.1.x | 1.2.1 | 3.9 and 3.13 | Splunk Enterprise 9.3 or later, or Splunk Cloud, with Python 3.9 or 3.13 |
+
+Both give the same results. 3.x has the latest Splunk SDK and jellyfish, and 2.1.x runs where Splunk has no Python 3.13.
+
+> [!WARNING]
+> On tested Splunk versions without Python 3.13, 3.x installed and showed as enabled, but the `jellyfisher` command returned no results and no error message. Use 2.1.x on those versions.
 
 ## Versions Tested
+
+The app was tested with a new install and an update from 1.0.1 that keeps the files in `local`. Searches written for 1.0.1 return the same results after the update. The table lists Enterprise versions tested with 3.0.0; a Splunk Cloud 10.7 install or upgrade test was not run.
 
 | Splunk Enterprise | Python used | Tested |
 | --- | --- | --- |
 | 10.6.1.1 | 3.13 | Yes |
-
-The app was tested with a new install, and with an update from 1.0.1 that keeps the files in `local`. The searches written for 1.0.1 return the same results after the update.
-
-The table lists the Enterprise version tested with 3.0.0. Fresh install and upgrade testing on Splunk Cloud 10.7 is pending.
+| 10.6.2.5 | 3.13 | Pending CI |
 
 ## Credits & Acknowledgements
 

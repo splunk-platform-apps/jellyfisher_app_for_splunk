@@ -143,7 +143,7 @@ The app was tested with a new install and an update from 1.0.1 that keeps the fi
 | Splunk Enterprise | Python used | Tested |
 | --- | --- | --- |
 | 10.6.1.1 | 3.13 | Yes |
-| 10.6.2.5 | 3.13 | Pending CI |
+| 10.6.2.5 | 3.13 | Yes |
 
 ## Credits & Acknowledgements
 

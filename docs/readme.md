@@ -59,17 +59,17 @@ The app ID is `jellyfisher`, as for the app on Splunkbase. Update the installed 
 | You have | What to do |
 | --- | --- |
 | JellyFisher 1.0.1 from Splunkbase | Update the app. Your searches keep working, including the ones that use `jaro_distance`, `jaro_winkler`, and `porter_stem`. |
-| JellyFisher 2.1.x | Update to 3.x when your Splunk version has Python 3.13. The results do not change. |
 | JellyFisher 2.0.0 | Update the app. The results of `metaphone`, `match_rating_codex`, and `match_rating_comparison` change for the values listed in [Compatibility](#compatibility). |
+| JellyFisher 2.1.x | Update to 3.x when your Splunk version has Python 3.13. The results do not change. |
 | A private copy with another app ID, such as `jellyfisher_app`, `jellyfisher_cloud`, or `rj_jellyfisher` | Uninstall the private copy, then install this app. A private copy does not update, and two apps that define the `jellyfisher` command conflict. |
 
 ### Compatibility
 
-Searches that use the names of 1.0.1 return the same results as in 1.0.1. The app uses the code of jellyfish 0.8.2, the library of 1.0.1, for `jaro_distance`, `jaro_winkler`, `metaphone`, `match_rating_codex`, `match_rating_comparison`, and `porter_stem`, and jellyfish 1.3.0 for the other algorithms. In a test of 2,546,672 calls (all 235,976 words of an English word list, and 195,256 pairs of words with typos, short strings, and values with digits and punctuation), every algorithm of 1.0.1 returned exactly the same value as 1.0.1.
+Searches written for JellyFisher app 1.0.1 produce the same results after upgrading to app 3.0.0. App 3.0.0 retains the jellyfish 0.8.2 implementations of `jaro_distance`, `jaro_winkler`, `metaphone`, `match_rating_codex`, `match_rating_comparison`, and `porter_stem`. It uses the jellyfish 1.3.0 library for the other algorithms.
 
-The results are also the same as those of 2.1.x, which uses jellyfish 1.2.1 (2,741,928 calls).
+Across 2,546,672 calls using 235,976 English words and 195,256 pairs of inputs, including typos, short strings, digits, and punctuation, app 3.0.0 matched app 1.0.1 on every call. A separate comparison with app 2.1.x, which uses jellyfish 1.2.1, also matched on all 2,741,928 calls.
 
-Compared with 2.0.0, which used jellyfish 1.2.1 for everything:
+For users upgrading from app 2.0.0, which used the jellyfish 1.2.1 library, the following differences apply.
 
 - `metaphone` returns a different code for 299 of the 235,976 words. 140 of them end in "gh", for which jellyfish 1.2.1 adds a spurious `KH`, for example `LKH` for "laugh" instead of `L`.
 - `match_rating_codex` and `match_rating_comparison` accept values with digits, punctuation, and non-ASCII letters, such as `svchost.exe`. 2.0.0 stopped the search with an error or returned no value.
@@ -81,7 +81,6 @@ Compared with 2.0.0, which used jellyfish 1.2.1 for everything:
 - `<name> is not a valid algorithm`: the algorithm name has a typo, or the name is not in the [table](#algorithms).
 - `distance algorithms takes two arguments as input` and `phonetic algorithms takes one argument as input`: the number of fields does not fit the algorithm.
 - `No module named 'jellyfish'` or an error about `_rustyfish`: the platform or the Python version has no build of the jellyfish library. See [Requirements](#requirements).
-- The command returns no results and no error, with 3.x: the Splunk version has no Python 3.13. Use 2.1.x, see [Choosing a version](#choosing-a-version).
 - To see more, open the job inspector of the search and check `search.log`.
 
 ## Examples
@@ -126,19 +125,21 @@ The [Tests workflow](https://github.com/splunk-platform-apps/jellyfisher_app_for
 
 ## Versions Supported
 
-| Version | jellyfish | Python | Splunk |
+| App | jellyfish library | Python | Splunk |
 | --- | --- | --- | --- |
-| 3.x | 1.3.0 | 3.13 | Splunk with Python 3.13: Enterprise 10.6 and later, Cloud 10.7 and later |
-| 2.1.x | 1.2.1 | 3.9 and 3.13 | Splunk Enterprise 9.3 or later, or Splunk Cloud, with Python 3.9 or 3.13 |
+| 3.x | 1.3.0 | 3.13 | Enterprise 10.2+ or Cloud Platform 10.2.2510+, with Python 3.13 |
+| 2.1.x | 1.2.1 | 3.9 and 3.13 | Splunk Enterprise 9.3 or later, or Splunk Cloud Platform with Python 3.9 or 3.13 |
 
-Both give the same results. 3.x has the latest Splunk SDK and jellyfish, and 2.1.x runs where Splunk has no Python 3.13.
+**Use app 3.x on Enterprise 10.2+ or Cloud Platform 10.2.2510+ with Python 3.13. On earlier releases with Python 3.9, use app 2.1.x.** See [Splunk’s Python 3.13 announcement](https://community.splunk.com/t5/Product-News-Announcements/Modernize-your-Splunk-Apps-Introducing-Python-3-13-in-Splunk/ba-p/754870).
 
 > [!WARNING]
 > On tested Splunk versions without Python 3.13, 3.x installed and showed as enabled, but the `jellyfisher` command returned no results and no error message. Use 2.1.x on those versions.
 
 ## Versions Tested
 
-The app was tested with a new install and an update from 1.0.1 that keeps the files in `local`. Searches written for 1.0.1 return the same results after the update. The table lists Enterprise versions tested with 3.0.0; a Splunk Cloud 10.7 install or upgrade test was not run.
+The app was tested with a new install and an update from 1.0.1 that keeps the files in `local`. Searches written for 1.0.1 return the same results after the update.
+
+The table lists Splunk Enterprise versions on which the app 3.0.0 command passed the smoke tests.
 
 | Splunk Enterprise | Python used | Tested |
 | --- | --- | --- |

@@ -7,8 +7,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 ## [3.0.0] - 2026-11-23
 
 ### Changed
-- Updated jellyfish to 1.3.0 and Splunk SDK to 3.0.1. The app requires Python 3.13; use it on Splunk versions with Python 3.13 (Enterprise 10.6 and later, Cloud 10.7 and later).
-- Search results are unchanged from 2.1.0 and 1.0.1.
+- Updated jellyfish to 1.3.0 and Splunk SDK to 3.0.1. The app requires Python 3.13.
 
 ### Removed
 - Support for Python 3.9.

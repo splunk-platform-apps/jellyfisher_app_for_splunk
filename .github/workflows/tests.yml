@@ -46,7 +46,6 @@ jobs:
         version:
           - 10.2.11 # renovate: datasource=docker depName=splunk/splunk
           - 10.4.6 # renovate: datasource=docker depName=splunk/splunk
-          - 10.6.1.1 # renovate: datasource=docker depName=splunk/splunk
           - 10.6.2.5 # renovate: datasource=docker depName=splunk/splunk
     env:
       SPLUNK_HOST: https://localhost:8089

@@ -125,26 +125,30 @@ The [Tests workflow](https://github.com/splunk-platform-apps/jellyfisher_app_for
 
 ## Versions Supported
 
+**Use app 3.x on Enterprise 10.2+ or Cloud Platform 10.2.2510+ with Python 3.13.** For earlier releases, use app 2.1.x within the ranges below.
+
 | App | jellyfish library | Python | Splunk |
 | --- | --- | --- | --- |
-| 3.x | 1.3.0 | 3.13 | Enterprise 10.2+ or Cloud Platform 10.2.2510+, with Python 3.13 |
-| 2.1.x | 1.2.1 | 3.9 and 3.13 | Splunk Enterprise 9.3 or later, or Splunk Cloud Platform with Python 3.9 or 3.13 |
+| 2.1.x | 1.2.1 | 3.9 or 3.13 | Enterprise 9.3+ or Cloud Platform 9.2.2403.10x+, with a listed interpreter enabled |
+| 3.x | 1.3.0 | 3.13 | Enterprise 10.2+ or Cloud Platform 10.2.2510+ |
 
-**Use app 3.x on Enterprise 10.2+ or Cloud Platform 10.2.2510+ with Python 3.13. On earlier releases with Python 3.9, use app 2.1.x.** See [Splunk’s Python 3.13 announcement](https://community.splunk.com/t5/Product-News-Announcements/Modernize-your-Splunk-Apps-Introducing-Python-3-13-in-Splunk/ba-p/754870).
+For Cloud deployments from 9.2.2403.10x through the 10.1.2507 release line, use app 2.1.x with Python 3.9 enabled. See Splunk’s [Python 3.9 migration guidance](https://community.splunk.com/t5/Product-News-Announcements/Splunk-Platform-Upgrading-your-Splunk-Deployment-to-Python-3-9/ba-p/694436) and [Python 3.13 release announcement](https://community.splunk.com/t5/Product-News-Announcements/Modernize-your-Splunk-Apps-Introducing-Python-3-13-in-Splunk/ba-p/754870).
 
 > [!WARNING]
 > On tested Splunk versions without Python 3.13, 3.x installed and showed as enabled, but the `jellyfisher` command returned no results and no error message. Use 2.1.x on those versions.
 
 ## Versions Tested
 
-The app was tested with a new install and an update from 1.0.1 that keeps the files in `local`. Searches written for 1.0.1 return the same results after the update.
+On Splunk Enterprise 10.6.1.1, we tested both a fresh install of app 3.0.0 and an in-place upgrade from app 1.0.1. The upgrade preserved all three files in `local/`.
 
 The table lists Splunk Enterprise versions on which the app 3.0.0 command passed the smoke tests.
 
-| Splunk Enterprise | Python used | Tested |
-| --- | --- | --- |
-| 10.6.1.1 | 3.13 | Yes |
-| 10.6.2.5 | 3.13 | Yes |
+| Splunk Enterprise | Python used |
+| --- | --- |
+| 10.2.11 | 3.13 |
+| 10.4.6 | 3.13 |
+| 10.6.1.1 | 3.13 |
+| 10.6.2.5 | 3.13 |
 
 ## Credits & Acknowledgements
 

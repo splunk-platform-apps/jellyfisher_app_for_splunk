@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [3.0.0] - 2026-11-23
+
+### Changed
+- Updated jellyfish to 1.3.0 and Splunk SDK to 3.0.1. The app requires Python 3.13.
+
+### Removed
+- Support for Python 3.9.
+
 ## [2.1.0] - 2026-11-23
 
 ### Added

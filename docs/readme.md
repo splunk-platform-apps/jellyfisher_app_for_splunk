@@ -34,8 +34,8 @@ The command takes the algorithm and its fields as one argument, as in `jellyfish
 
 ### Requirements
 
-- Splunk Enterprise 9.3 or later, or Splunk Cloud with Python 3.9 or 3.13.
-- A platform that has a build of the jellyfish library: Linux x86_64, Windows x86_64, or macOS x86_64, with Python 3.9 or 3.13. The app declares `python.required = 3.9,3.13`.
+- A Splunk version that ships Python 3.13. The app declares `python.required = 3.13`; see [Versions Supported](#versions-supported) to choose the right app version.
+- A platform that has a build of the jellyfish library: Linux x86_64, Windows x86_64, or macOS x86_64.
 
 ### Installation
 
@@ -60,13 +60,16 @@ The app ID is `jellyfisher`, as for the app on Splunkbase. Update the installed 
 | --- | --- |
 | JellyFisher 1.0.1 from Splunkbase | Update the app. Your searches keep working, including the ones that use `jaro_distance`, `jaro_winkler`, and `porter_stem`. |
 | JellyFisher 2.0.0 | Update the app. The results of `metaphone`, `match_rating_codex`, and `match_rating_comparison` change for the values listed in [Compatibility](#compatibility). |
+| JellyFisher 2.1.x | Update to 3.x when your Splunk version has Python 3.13. The results do not change. |
 | A private copy with another app ID, such as `jellyfisher_app`, `jellyfisher_cloud`, or `rj_jellyfisher` | Uninstall the private copy, then install this app. A private copy does not update, and two apps that define the `jellyfisher` command conflict. |
 
 ### Compatibility
 
-Searches that use the names of 1.0.1 return the same results as in 1.0.1. The app uses the code of jellyfish 0.8.2, the library of 1.0.1, for `jaro_distance`, `jaro_winkler`, `metaphone`, `match_rating_codex`, `match_rating_comparison`, and `porter_stem`, and jellyfish 1.2.1 for the other algorithms. In a test of 2,546,672 calls (all 235,976 words of an English word list, and 195,256 pairs of words with typos, short strings, and values with digits and punctuation), every algorithm of 1.0.1 returned exactly the same value as 1.0.1.
+Searches written for JellyFisher app 1.0.1 produce the same results after upgrading to app 3.0.0. App 3.0.0 retains the jellyfish 0.8.2 implementations of `jaro_distance`, `jaro_winkler`, `metaphone`, `match_rating_codex`, `match_rating_comparison`, and `porter_stem`. It uses the jellyfish 1.3.0 library for the other algorithms.
 
-Compared with 2.0.0, which used jellyfish 1.2.1 for everything:
+Across 2,546,672 calls using 235,976 English words and 195,256 pairs of inputs, including typos, short strings, digits, and punctuation, app 3.0.0 matched app 1.0.1 on every call. A separate comparison with app 2.1.x, which uses jellyfish 1.2.1, also matched on all 2,741,928 calls.
+
+For users upgrading from app 2.0.0, which used the jellyfish 1.2.1 library, the following differences apply.
 
 - `metaphone` returns a different code for 299 of the 235,976 words. 140 of them end in "gh", for which jellyfish 1.2.1 adds a spurious `KH`, for example `LKH` for "laugh" instead of `L`.
 - `match_rating_codex` and `match_rating_comparison` accept values with digits, punctuation, and non-ASCII letters, such as `svchost.exe`. 2.0.0 stopped the search with an error or returned no value.
@@ -110,7 +113,7 @@ The lookup `processNames.csv` of the app holds a few process names. This search 
 To run the unit tests locally:
 
 ```bash
-uv venv .venv
+uv venv --python 3.13 .venv
 source .venv/bin/activate
 uv pip install -r tests/test-requirements.txt
 python -m pytest tests
@@ -118,19 +121,34 @@ python -m pytest tests
 
 To run one search per algorithm against a Splunk instance with the app installed, run `tests/splunk_smoke.sh`.
 
-The [Tests workflow](../.github/workflows/tests.yml) runs both unit and smoke tests on every pull request.
+The [Tests workflow](https://github.com/splunk-platform-apps/jellyfisher_app_for_splunk/blob/main/.github/workflows/tests.yml) runs the Python 3.13 unit tests and the Splunk smoke tests on pull requests that change the app package, build configuration, or tests.
+
+## Versions Supported
+
+**Use app 3.x on Enterprise 10.2+ or Cloud Platform 10.2.2510+ with Python 3.13.** For earlier releases, use app 2.1.x within the ranges below.
+
+| App | jellyfish library | Python | Splunk |
+| --- | --- | --- | --- |
+| 2.1.x | 1.2.1 | 3.9 or 3.13 | Enterprise 9.3+ or Cloud Platform 9.2.2403.10x+, with a listed interpreter enabled |
+| 3.x | 1.3.0 | 3.13 | Enterprise 10.2+ or Cloud Platform 10.2.2510+ |
+
+For Cloud deployments from 9.2.2403.10x through the 10.1.2507 release line, use app 2.1.x with Python 3.9 enabled. See Splunk’s [Python 3.9 migration guidance](https://community.splunk.com/t5/Product-News-Announcements/Splunk-Platform-Upgrading-your-Splunk-Deployment-to-Python-3-9/ba-p/694436) and [Python 3.13 release announcement](https://community.splunk.com/t5/Product-News-Announcements/Modernize-your-Splunk-Apps-Introducing-Python-3-13-in-Splunk/ba-p/754870).
+
+> [!WARNING]
+> On tested Splunk versions without Python 3.13, 3.x installed and showed as enabled, but the `jellyfisher` command returned no results and no error message. Use 2.1.x on those versions.
 
 ## Versions Tested
 
-| Splunk Enterprise | Python used | Tested |
-| --- | --- | --- |
-| 9.3.0 | 3.9 | Yes |
-| 10.0.1 | 3.9 | Yes |
-| 10.6.1.1 | 3.13 | Yes |
+On Splunk Enterprise 10.6.1.1, we tested both a fresh install of app 3.0.0 and an in-place upgrade from app 1.0.1. The upgrade preserved all three files in `local/`.
 
-Each version was tested with a new install, and with an update from 1.0.1 that keeps the files in `local`. The searches written for 1.0.1 return the same results after the update.
+The table lists Splunk Enterprise versions on which the app 3.0.0 command passed the smoke tests.
 
-The table above lists the Splunk Enterprise versions tested; it does not list Splunk Cloud stack versions. Splunk Cloud is supported when the stack provides Python 3.9 or 3.13, but Cloud upgrade testing for this release is pending.
+| Splunk Enterprise | Python used |
+| --- | --- |
+| 10.2.11 | 3.13 |
+| 10.4.6 | 3.13 |
+| 10.6.1.1 | 3.13 |
+| 10.6.2.5 | 3.13 |
 
 ## Credits & Acknowledgements
 

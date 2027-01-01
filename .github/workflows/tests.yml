@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - 10.2.11 # renovate: datasource=docker depName=splunk/splunk
+          - 10.9.0 # renovate: datasource=docker depName=splunk/splunk
           - 10.4.6 # renovate: datasource=docker depName=splunk/splunk
           - 10.6.2.5 # renovate: datasource=docker depName=splunk/splunk
     env:
